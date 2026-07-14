@@ -1,0 +1,96 @@
+.overlay {
+  align-items: center;
+  background: rgba(2, 8, 23, 0.78);
+  backdrop-filter: blur(14px);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 40;
+}
+
+.modal {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 1rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  color: #eef6ff;
+  max-width: 880px;
+  padding: 1.4rem;
+  width: min(100%, 880px);
+}
+
+.kicker {
+  color: #fbbf24;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.3rem;
+  text-transform: uppercase;
+}
+
+.modal h2,
+.rival h3 {
+  margin: 0;
+}
+
+.copy {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.5;
+}
+
+.rivals {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.rival {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid color-mix(in srgb, var(--player) 45%, rgba(255, 255, 255, 0.1));
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.identity {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.avatar {
+  align-items: center;
+  background: var(--player);
+  border-radius: 50%;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--player) 55%, transparent);
+  color: #03111d;
+  display: inline-flex;
+  font-weight: 900;
+  height: 2.4rem;
+  justify-content: center;
+  width: 2.4rem;
+}
+
+.identity p {
+  color: rgba(226, 232, 240, 0.72);
+  margin: 0.1rem 0 0;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.9rem 0;
+}
+
+.rival button {
+  background: var(--player);
+  border: 0;
+  border-radius: 0.55rem;
+  color: #04111f;
+  cursor: pointer;
+  font-weight: 900;
+  padding: 0.7rem 0.9rem;
+  width: 100%;
+}

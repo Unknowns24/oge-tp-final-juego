@@ -1,0 +1,72 @@
+.panel {
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.8rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  padding: 0.85rem;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.active {
+  border-color: color-mix(in srgb, var(--player) 70%, white 10%);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--player) 35%, transparent);
+  transform: translateY(-2px);
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.avatar {
+  align-items: center;
+  background: var(--player);
+  border-radius: 50%;
+  color: #03111d;
+  display: inline-flex;
+  font-weight: 900;
+  height: 2.35rem;
+  justify-content: center;
+  width: 2.35rem;
+}
+
+.header h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.header p,
+.stock span {
+  color: rgba(226, 232, 240, 0.65);
+  font-size: 0.78rem;
+  margin: 0.1rem 0 0;
+}
+
+.stock {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0.75rem 0 0.45rem;
+}
+
+.stock strong {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.up {
+  color: #86efac;
+}
+
+.down {
+  color: #fca5a5;
+}
+
+.achievements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}

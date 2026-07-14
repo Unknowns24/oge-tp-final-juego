@@ -1,0 +1,41 @@
+.confetti {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 5;
+}
+
+.confetti span {
+  animation: fall 2.8s ease-in-out infinite;
+  background: hsl(calc(var(--i) * 28), 90%, 62%);
+  border-radius: 0.15rem;
+  height: 0.75rem;
+  left: calc((var(--i) * 29) % 100 * 1%);
+  position: absolute;
+  top: -1rem;
+  transform: rotate(calc(var(--i) * 16deg));
+  width: 0.45rem;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-2rem) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti span {
+    animation: none;
+    opacity: 0.35;
+    top: 15vh;
+  }
+}

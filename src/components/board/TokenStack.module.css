@@ -1,0 +1,24 @@
+.stack {
+  bottom: 0.35rem;
+  height: 2.2rem;
+  left: 0.35rem;
+  position: absolute;
+  width: 3.1rem;
+}
+
+.token {
+  align-items: center;
+  background: var(--player);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--player) 50%, transparent);
+  color: #03111d;
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 900;
+  height: 1.45rem;
+  justify-content: center;
+  position: absolute;
+  transition: transform 240ms ease;
+  width: 1.45rem;
+}

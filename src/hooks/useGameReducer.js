@@ -1,0 +1,373 @@
+import { useEffect, useReducer } from "react";
+import categories from "../data/categories.json";
+import decisions from "../data/decisions.json";
+import { addAchievement, getEligibleRivals, removeAchievement, transferAchievement } from "../utils/achievements";
+import { appendStockHistory } from "../utils/stock";
+import { buildBoard, detectWinner, getTile, moveCircular } from "../utils/gameRules";
+import { getCorrectOption, getDecisionForCategory } from "../utils/questions";
+
+export const STORAGE_KEY = "techint-carrera-empresarial-save-v1";
+
+const palette = ["#38BDF8", "#F97316", "#22C55E", "#A78BFA"];
+const avatars = ["helm", "tower", "bolt", "globe"];
+
+const baseState = {
+  phase: "setup",
+  players: [],
+  turnIndex: 0,
+  turnNumber: 1,
+  board: buildBoard(categories),
+  currentQuestion: null,
+  pendingRoll: null,
+  isAnimatingMove: false,
+  lastResult: null,
+  winner: null,
+  orderRolls: null,
+  usedDecisionIdsByCategory: {},
+  pendingAchievement: null,
+};
+
+function createPlayers(setupPlayers) {
+  return setupPlayers.map((player, index) => ({
+    id: `player-${index + 1}`,
+    name: player.name.trim() || `Jugador ${index + 1}`,
+    color: player.color || palette[index],
+    avatar: player.avatar || avatars[index],
+    position: 0,
+    achievements: [],
+    stockValue: 100,
+    stockHistory: [100],
+    answers: 0,
+    correctAnswers: 0,
+  }));
+}
+
+function getNextTurnState(state, players) {
+  const nextTurnIndex = (state.turnIndex + 1) % players.length;
+  return {
+    ...state,
+    players,
+    turnIndex: nextTurnIndex,
+    turnNumber: nextTurnIndex === 0 ? state.turnNumber + 1 : state.turnNumber,
+    pendingRoll: null,
+    currentQuestion: null,
+    lastResult: null,
+    pendingAchievement: null,
+  };
+}
+
+function sortByRollHistory(players, history) {
+  return [...players].sort((a, b) => {
+    const aHistory = history[a.id] || [];
+    const bHistory = history[b.id] || [];
+    const max = Math.max(aHistory.length, bHistory.length);
+    for (let index = 0; index < max; index += 1) {
+      const diff = (bHistory[index] ?? -1) - (aHistory[index] ?? -1);
+      if (diff !== 0) return diff;
+    }
+    return a.name.localeCompare(b.name);
+  });
+}
+
+function findHistoryTies(playerIds, history) {
+  const groups = playerIds.reduce((acc, playerId) => {
+    const key = JSON.stringify(history[playerId] || []);
+    acc[key] = acc[key] || [];
+    acc[key].push(playerId);
+    return acc;
+  }, {});
+
+  return Object.values(groups).filter((group) => group.length > 1);
+}
+
+function reduceOrderRoll(state, action) {
+  const orderRolls = state.orderRolls;
+  const currentRolls = {
+    ...orderRolls.currentRolls,
+    [action.playerId]: action.roll,
+  };
+  const history = {
+    ...orderRolls.history,
+    [action.playerId]: [...(orderRolls.history[action.playerId] || []), action.roll],
+  };
+  const activeDone = orderRolls.activePlayerIds.every((id) => currentRolls[id]);
+
+  if (!activeDone) {
+    return { ...state, orderRolls: { ...orderRolls, currentRolls, history } };
+  }
+
+  const tiedGroups = findHistoryTies(orderRolls.activePlayerIds, history);
+  const tiedPlayerIds = tiedGroups.flat();
+
+  if (tiedPlayerIds.length > 0) {
+    return {
+      ...state,
+      orderRolls: {
+        ...orderRolls,
+        round: orderRolls.round + 1,
+        activePlayerIds: tiedPlayerIds,
+        currentRolls: {},
+        history,
+        message: "Empate detectado: solo vuelven a lanzar los jugadores igualados.",
+      },
+    };
+  }
+
+  return {
+    ...state,
+    orderRolls: {
+      ...orderRolls,
+      currentRolls,
+      history,
+      activePlayerIds: [],
+      complete: true,
+      orderedPlayers: sortByRollHistory(state.players, history),
+      message: "Orden definitivo confirmado.",
+    },
+  };
+}
+
+function applyQuestionResult(state, action) {
+  const player = state.players[state.turnIndex];
+  const selected = action.option;
+  const isCorrect = selected.isCorrect;
+  const tile = getTile(state.board, player.position);
+  const category = categories.find((item) => item.id === tile.categoryId);
+  const beforeStock = player.stockValue;
+
+  let players = state.players.map((entry) => {
+    if (entry.id !== player.id) return entry;
+    const withStock = appendStockHistory(entry, selected.stockImpact);
+    return {
+      ...withStock,
+      answers: withStock.answers + 1,
+      correctAnswers: withStock.correctAnswers + (isCorrect ? 1 : 0),
+    };
+  });
+
+  const updatedPlayer = players.find((entry) => entry.id === player.id);
+  const correctOption = getCorrectOption(state.currentQuestion);
+  const baseResult = {
+    option: selected,
+    isCorrect,
+    feedback: selected.feedback,
+    correctSummary: state.currentQuestion.correctSummary,
+    correctOption,
+    stockBefore: beforeStock,
+    stockAfter: updatedPlayer.stockValue,
+    stockImpact: selected.stockImpact,
+    category,
+    tile,
+    achievementEvent: null,
+  };
+
+  if (!isCorrect) {
+    return {
+      ...state,
+      players,
+      lastResult: baseResult,
+      currentQuestion: null,
+    };
+  }
+
+  if (tile.isStar) {
+    const currentPlayer = players.find((entry) => entry.id === player.id);
+    const eligibleRivals = getEligibleRivals(players, currentPlayer, tile.categoryId);
+    const playerHasAchievement = currentPlayer.achievements.includes(tile.categoryId);
+
+    if (eligibleRivals.length > 0) {
+      return {
+        ...state,
+        players,
+        lastResult: {
+          ...baseResult,
+          achievementEvent: playerHasAchievement ? "remove-choice" : "steal-choice",
+        },
+        currentQuestion: null,
+        pendingAchievement: {
+          categoryId: tile.categoryId,
+          mode: playerHasAchievement ? "remove" : "steal",
+          rivalIds: eligibleRivals.map((rival) => rival.id),
+        },
+      };
+    }
+
+    if (!playerHasAchievement) {
+      players = players.map((entry) =>
+        entry.id === player.id ? addAchievement(entry, tile.categoryId) : entry,
+      );
+      const winner = players.find((entry) => entry.id === player.id && detectWinner(entry, categories));
+      return {
+        ...state,
+        players,
+        winner: winner || null,
+        phase: winner ? "final" : state.phase,
+        lastResult: { ...baseResult, achievementEvent: "earned" },
+        currentQuestion: null,
+      };
+    }
+
+    return {
+      ...state,
+      players,
+      lastResult: { ...baseResult, achievementEvent: "already-owned" },
+      currentQuestion: null,
+    };
+  }
+
+  const movedPlayers = players.map((entry) =>
+    entry.id === player.id
+      ? { ...entry, position: moveCircular(entry.position, 2) }
+      : entry,
+  );
+
+  return {
+    ...state,
+    players: movedPlayers,
+    lastResult: { ...baseResult, achievementEvent: "bonus-move" },
+    currentQuestion: null,
+  };
+}
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "START_ORDER": {
+      const players = createPlayers(action.players);
+      return {
+        ...baseState,
+        phase: "ordering",
+        players,
+        orderRolls: {
+          round: 1,
+          activePlayerIds: players.map((player) => player.id),
+          currentRolls: {},
+          history: {},
+          complete: false,
+          orderedPlayers: [],
+          message: "Cada direccion lanza una vez para definir el orden.",
+        },
+      };
+    }
+    case "LOAD_GAME":
+      return { ...action.state, board: buildBoard(categories) };
+    case "CLEAR_SAVE":
+      localStorage.removeItem(STORAGE_KEY);
+      return baseState;
+    case "ROLL_ORDER":
+      return reduceOrderRoll(state, action);
+    case "BEGIN_GAME":
+      return {
+        ...state,
+        players: state.orderRolls.orderedPlayers,
+        phase: "playing",
+        turnIndex: 0,
+        turnNumber: 1,
+      };
+    case "ROLL_TURN": {
+      const player = state.players[state.turnIndex];
+      const nextPosition = moveCircular(player.position, action.roll);
+      const movedPlayers = state.players.map((entry) =>
+        entry.id === player.id ? { ...entry, position: nextPosition } : entry,
+      );
+      const tile = getTile(state.board, nextPosition);
+      const usedIds = state.usedDecisionIdsByCategory[tile.categoryId] || [];
+      const decision = getDecisionForCategory(decisions, tile.categoryId, usedIds);
+      return {
+        ...state,
+        players: movedPlayers,
+        pendingRoll: action.roll,
+        currentQuestion: decision,
+        lastResult: null,
+        usedDecisionIdsByCategory: {
+          ...state.usedDecisionIdsByCategory,
+          [tile.categoryId]: [...usedIds.slice(-4), decision.id],
+        },
+      };
+    }
+    case "BEGIN_MOVE":
+      return {
+        ...state,
+        pendingRoll: action.roll,
+        isAnimatingMove: true,
+        currentQuestion: null,
+        lastResult: null,
+      };
+    case "ADVANCE_STEP": {
+      const player = state.players[state.turnIndex];
+      return {
+        ...state,
+        players: state.players.map((entry) =>
+          entry.id === player.id ? { ...entry, position: moveCircular(entry.position, 1) } : entry,
+        ),
+      };
+    }
+    case "FINISH_MOVE": {
+      const player = state.players[state.turnIndex];
+      const tile = getTile(state.board, player.position);
+      const usedIds = state.usedDecisionIdsByCategory[tile.categoryId] || [];
+      const decision = getDecisionForCategory(decisions, tile.categoryId, usedIds);
+      return {
+        ...state,
+        isAnimatingMove: false,
+        currentQuestion: decision,
+        usedDecisionIdsByCategory: {
+          ...state.usedDecisionIdsByCategory,
+          [tile.categoryId]: [...usedIds.slice(-4), decision.id],
+        },
+      };
+    }
+    case "ANSWER_QUESTION":
+      return applyQuestionResult(state, action);
+    case "RESOLVE_ACHIEVEMENT": {
+      const currentPlayer = state.players[state.turnIndex];
+      const { categoryId, mode } = state.pendingAchievement;
+      const players =
+        mode === "steal"
+          ? transferAchievement(state.players, action.rivalId, currentPlayer.id, categoryId)
+          : state.players.map((player) =>
+              player.id === action.rivalId ? removeAchievement(player, categoryId) : player,
+            );
+      const winner = players.find((player) => player.id === currentPlayer.id && detectWinner(player, categories));
+      return {
+        ...state,
+        players,
+        winner: winner || null,
+        phase: winner ? "final" : state.phase,
+        pendingAchievement: null,
+        lastResult: {
+          ...state.lastResult,
+          achievementEvent: mode === "steal" ? "stolen" : "removed",
+          affectedRivalId: action.rivalId,
+        },
+      };
+    }
+    case "NEXT_TURN":
+      return getNextTurnState(state, state.players);
+    case "RESET_GAME":
+      localStorage.removeItem(STORAGE_KEY);
+      return baseState;
+    default:
+      return state;
+  }
+}
+
+export function loadSavedGame() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function useGameReducer() {
+  const [state, dispatch] = useReducer(reducer, baseState);
+
+  useEffect(() => {
+    if (state.phase === "playing" || state.phase === "final") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+  }, [state]);
+
+  return { state, dispatch, categories };
+}

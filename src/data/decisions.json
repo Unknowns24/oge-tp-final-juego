@@ -1,0 +1,452 @@
+[
+  {
+    "id": "culture-001",
+    "categoryId": "culture",
+    "type": "decision",
+    "title": "Seguridad en una planta siderurgica",
+    "context": "Una unidad industrial ficticia detecta que algunos equipos aceleran tareas y omiten controles de seguridad para cumplir objetivos de produccion.",
+    "question": "Que deberia hacer la direccion?",
+    "options": [
+      { "id": "A", "text": "Premiar solo a quienes producen mas toneladas.", "isCorrect": false, "feedback": "Este criterio refuerza una cultura de resultados sin cuidado por las personas y aumenta riesgos operativos.", "stockImpact": -8 },
+      { "id": "B", "text": "Detener la produccion sin explicar la decision.", "isCorrect": false, "feedback": "Puede reducir el riesgo inmediato, pero sin comunicacion ni aprendizaje no cambia la cultura de fondo.", "stockImpact": -4 },
+      { "id": "C", "text": "Vincular productividad con seguridad, capacitacion y liderazgo visible.", "isCorrect": true, "feedback": "Integra desempeno y cuidado, convierte la seguridad en valor compartido y no en tramite aislado.", "stockImpact": 8 },
+      { "id": "D", "text": "Delegar el tema solo al area de higiene y seguridad.", "isCorrect": false, "feedback": "La seguridad requiere compromiso de toda la linea de mando, no solo de un area especialista.", "stockImpact": -5 }
+    ],
+    "correctSummary": "Una cultura solida alinea resultados, seguridad y liderazgo cotidiano."
+  },
+  {
+    "id": "culture-002",
+    "categoryId": "culture",
+    "type": "question",
+    "title": "Valores declarados y valores vividos",
+    "context": "La empresa comunica valores de colaboracion, pero cada area compite internamente por recursos y reconocimiento.",
+    "question": "Cual es el mayor riesgo cultural?",
+    "options": [
+      { "id": "A", "text": "Que los valores queden como discurso y no orienten decisiones reales.", "isCorrect": true, "feedback": "La brecha entre lo declarado y lo practicado deteriora confianza y coherencia organizacional.", "stockImpact": 6 },
+      { "id": "B", "text": "Que existan indicadores de desempeno por area.", "isCorrect": false, "feedback": "Los indicadores no son negativos por si mismos; el problema es cuando incentivan conductas contradictorias.", "stockImpact": -3 },
+      { "id": "C", "text": "Que la empresa tenga demasiados valores escritos.", "isCorrect": false, "feedback": "La cantidad puede influir, pero el riesgo central esta en la falta de coherencia practica.", "stockImpact": -4 },
+      { "id": "D", "text": "Que los empleados pidan mas reuniones.", "isCorrect": false, "feedback": "Las reuniones no explican por si solas la competencia interna ni la perdida de colaboracion.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La cultura se valida por decisiones, incentivos y conductas visibles."
+  },
+  {
+    "id": "culture-003",
+    "categoryId": "culture",
+    "type": "decision",
+    "title": "Ingreso de jovenes profesionales",
+    "context": "Un programa ficticio incorpora jovenes profesionales en ingenieria, finanzas y operaciones internacionales.",
+    "question": "Que practica fortalece mejor la integracion cultural?",
+    "options": [
+      { "id": "A", "text": "Asignarlos a tareas aisladas para que aprendan sin molestar.", "isCorrect": false, "feedback": "El aislamiento retrasa el aprendizaje social y limita la comprension del negocio.", "stockImpact": -5 },
+      { "id": "B", "text": "Darles induccion, mentores y rotaciones breves por areas clave.", "isCorrect": true, "feedback": "Combina aprendizaje tecnico, redes internas y comprension transversal de la organizacion.", "stockImpact": 7 },
+      { "id": "C", "text": "Evaluarlos solo por resultados de corto plazo.", "isCorrect": false, "feedback": "En etapas de ingreso tambien importan aprendizaje, adaptacion y colaboracion.", "stockImpact": -4 },
+      { "id": "D", "text": "Evitar explicar normas no escritas para que las descubran solos.", "isCorrect": false, "feedback": "Las normas informales influyen mucho; dejarlas implicitas puede generar errores y frustracion.", "stockImpact": -6 }
+    ],
+    "correctSummary": "La socializacion organizacional requiere acompanamiento y exposicion progresiva."
+  },
+  {
+    "id": "culture-004",
+    "categoryId": "culture",
+    "type": "question",
+    "title": "Aprendizaje despues de un error",
+    "context": "Una falla de coordinacion en una obra internacional ficticia genera sobrecostos y tension entre areas.",
+    "question": "Que enfoque cultural es mas saludable?",
+    "options": [
+      { "id": "A", "text": "Buscar culpables rapidamente y cerrar el caso.", "isCorrect": false, "feedback": "Centrarse solo en culpables inhibe aprendizaje y oculta causas sistemicas.", "stockImpact": -8 },
+      { "id": "B", "text": "Ignorar el error para proteger la imagen interna.", "isCorrect": false, "feedback": "Ocultar fallas impide aprender y puede repetir problemas mas costosos.", "stockImpact": -7 },
+      { "id": "C", "text": "Analizar causas, responsabilidades y mejoras sin cancelar la rendicion de cuentas.", "isCorrect": true, "feedback": "Equilibra aprendizaje organizacional con responsabilidad profesional.", "stockImpact": 8 },
+      { "id": "D", "text": "Cambiar todos los equipos de trabajo.", "isCorrect": false, "feedback": "Una reaccion masiva puede destruir conocimiento sin resolver la causa real.", "stockImpact": -5 }
+    ],
+    "correctSummary": "Las culturas maduras aprenden de errores sin eliminar la responsabilidad."
+  },
+  {
+    "id": "culture-005",
+    "categoryId": "culture",
+    "type": "decision",
+    "title": "Cultura local y mirada global",
+    "context": "Una sede ficticia en otro pais opera con normas laborales y estilos de comunicacion distintos a la casa matriz.",
+    "question": "Como deberia actuar la direccion corporativa?",
+    "options": [
+      { "id": "A", "text": "Imponer todas las practicas de la casa matriz sin adaptacion.", "isCorrect": false, "feedback": "La imposicion puede generar resistencia y desconocer el contexto local.", "stockImpact": -6 },
+      { "id": "B", "text": "Permitir que cada sede defina todo sin criterios comunes.", "isCorrect": false, "feedback": "La autonomia extrema fragmenta la identidad y dificulta la coordinacion global.", "stockImpact": -5 },
+      { "id": "C", "text": "Definir principios comunes y adaptar practicas al contexto local.", "isCorrect": true, "feedback": "Mantiene identidad corporativa y reconoce diferencias culturales relevantes.", "stockImpact": 7 },
+      { "id": "D", "text": "Evitar equipos multiculturales para reducir conflictos.", "isCorrect": false, "feedback": "Reducir diversidad limita aprendizaje y capacidad internacional.", "stockImpact": -4 }
+    ],
+    "correctSummary": "Una cultura global efectiva combina principios compartidos con sensibilidad local."
+  },
+  {
+    "id": "culture-006",
+    "categoryId": "culture",
+    "type": "question",
+    "title": "Reconocimiento interno",
+    "context": "La empresa quiere reconocer conductas que representan su cultura, no solo resultados economicos.",
+    "question": "Cual seria el mejor criterio?",
+    "options": [
+      { "id": "A", "text": "Reconocer solo ventas o reduccion de costos.", "isCorrect": false, "feedback": "Ese enfoque deja fuera conductas culturales importantes como colaboracion, seguridad y aprendizaje.", "stockImpact": -4 },
+      { "id": "B", "text": "Reconocer casos concretos donde resultados y valores se cumplan juntos.", "isCorrect": true, "feedback": "El reconocimiento se vuelve una senal cultural clara y conecta medios con fines.", "stockImpact": 6 },
+      { "id": "C", "text": "Elegir ganadores por antiguedad exclusivamente.", "isCorrect": false, "feedback": "La antiguedad puede valorarse, pero no demuestra por si sola conducta cultural ejemplar.", "stockImpact": -3 },
+      { "id": "D", "text": "No reconocer a nadie para evitar competencia.", "isCorrect": false, "feedback": "La falta de reconocimiento reduce senales positivas y puede debilitar compromiso.", "stockImpact": -5 }
+    ],
+    "correctSummary": "El reconocimiento moldea cultura cuando premia comportamientos alineados con valores."
+  },
+  {
+    "id": "decisions-001",
+    "categoryId": "decisions",
+    "type": "decision",
+    "title": "Nueva linea de produccion",
+    "context": "La direccion evalua invertir en una linea de tubos para un mercado internacional volatil.",
+    "question": "Que decision es mas prudente?",
+    "options": [
+      { "id": "A", "text": "Invertir todo el presupuesto sin analizar escenarios.", "isCorrect": false, "feedback": "Acelerar sin escenarios expone a la empresa a riesgos financieros innecesarios.", "stockImpact": -10 },
+      { "id": "B", "text": "Cancelar cualquier inversion por temor a la volatilidad.", "isCorrect": false, "feedback": "Evitar todo riesgo puede hacer perder oportunidades competitivas.", "stockImpact": -5 },
+      { "id": "C", "text": "Evaluar escenarios, demanda, riesgos y etapas de inversion.", "isCorrect": true, "feedback": "Permite decidir con informacion y limitar exposicion en un contexto incierto.", "stockImpact": 8 },
+      { "id": "D", "text": "Copiar la decision de un competidor.", "isCorrect": false, "feedback": "Un competidor puede tener costos, objetivos y capacidades diferentes.", "stockImpact": -6 }
+    ],
+    "correctSummary": "Las decisiones estrategicas requieren informacion, alternativas y gestion del riesgo."
+  },
+  {
+    "id": "decisions-002",
+    "categoryId": "decisions",
+    "type": "question",
+    "title": "Decision programada",
+    "context": "Un supervisor debe aprobar pedidos rutinarios de insumos con reglas claras de stock minimo.",
+    "question": "Que tipo de decision predomina?",
+    "options": [
+      { "id": "A", "text": "No programada y estrategica.", "isCorrect": false, "feedback": "No parece unica ni ambigua; hay reglas repetibles.", "stockImpact": -3 },
+      { "id": "B", "text": "Programada, porque se basa en procedimientos conocidos.", "isCorrect": true, "feedback": "Las decisiones programadas se apoyan en reglas o rutinas para situaciones repetitivas.", "stockImpact": 5 },
+      { "id": "C", "text": "Creativa, porque siempre requiere innovacion.", "isCorrect": false, "feedback": "La creatividad puede ayudar, pero el caso describe una rutina operacional.", "stockImpact": -3 },
+      { "id": "D", "text": "Politica, porque interviene un supervisor.", "isCorrect": false, "feedback": "La presencia de un supervisor no define por si sola la naturaleza de la decision.", "stockImpact": -4 }
+    ],
+    "correctSummary": "Una decision programada resuelve situaciones repetitivas con criterios ya establecidos."
+  },
+  {
+    "id": "decisions-003",
+    "categoryId": "decisions",
+    "type": "decision",
+    "title": "Proveedor critico",
+    "context": "Un proveedor internacional ofrece menor precio, pero tiene antecedentes de entregas inestables.",
+    "question": "Que alternativa equilibra costo y continuidad?",
+    "options": [
+      { "id": "A", "text": "Elegirlo solo por precio.", "isCorrect": false, "feedback": "El menor costo puede ser superado por paradas de planta o incumplimientos.", "stockImpact": -7 },
+      { "id": "B", "text": "Rechazarlo sin evaluar evidencias.", "isCorrect": false, "feedback": "Descartar sin analisis puede cerrar una oportunidad de mejora.", "stockImpact": -4 },
+      { "id": "C", "text": "Evaluar riesgo total, condiciones contractuales y proveedores alternativos.", "isCorrect": true, "feedback": "Considera costo, servicio, continuidad y mecanismos de mitigacion.", "stockImpact": 7 },
+      { "id": "D", "text": "Comprar todo por unica vez y revisar despues.", "isCorrect": false, "feedback": "Comprometer volumen sin pruebas aumenta vulnerabilidad.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La mejor decision considera costo total y riesgos de abastecimiento."
+  },
+  {
+    "id": "decisions-004",
+    "categoryId": "decisions",
+    "type": "question",
+    "title": "Sesgo de confirmacion",
+    "context": "Un gerente solo presenta datos que respaldan una expansion que ya queria aprobar.",
+    "question": "Que sesgo aparece con mas claridad?",
+    "options": [
+      { "id": "A", "text": "Sesgo de confirmacion.", "isCorrect": true, "feedback": "Seleccionar informacion que confirma una postura previa reduce la calidad de la decision.", "stockImpact": 5 },
+      { "id": "B", "text": "Delegacion efectiva.", "isCorrect": false, "feedback": "No se describe delegacion sino seleccion parcial de informacion.", "stockImpact": -3 },
+      { "id": "C", "text": "Control preventivo.", "isCorrect": false, "feedback": "El control preventivo anticipa desviaciones; aqui hay filtrado de datos.", "stockImpact": -4 },
+      { "id": "D", "text": "Especializacion funcional.", "isCorrect": false, "feedback": "La especializacion refiere division de tareas, no sesgo cognitivo.", "stockImpact": -3 }
+    ],
+    "correctSummary": "Reconocer sesgos mejora decisiones directivas."
+  },
+  {
+    "id": "decisions-005",
+    "categoryId": "decisions",
+    "type": "decision",
+    "title": "Crisis de costos energeticos",
+    "context": "Suben los costos de energia en varias plantas ficticias y afecta margenes.",
+    "question": "Que respuesta directiva es mas completa?",
+    "options": [
+      { "id": "A", "text": "Reducir personal inmediatamente.", "isCorrect": false, "feedback": "Puede ser una reaccion rapida pero no ataca necesariamente el origen del costo.", "stockImpact": -8 },
+      { "id": "B", "text": "Trasladar todo el aumento a clientes sin analizar mercado.", "isCorrect": false, "feedback": "Puede danar competitividad si la demanda no acepta mayores precios.", "stockImpact": -6 },
+      { "id": "C", "text": "Analizar eficiencia, contratos, precios, inversiones y escenarios comerciales.", "isCorrect": true, "feedback": "Aborda la crisis con mirada integral antes de elegir acciones especificas.", "stockImpact": 8 },
+      { "id": "D", "text": "Esperar a que el contexto se normalice.", "isCorrect": false, "feedback": "La espera pasiva puede agravar la perdida de margen.", "stockImpact": -5 }
+    ],
+    "correctSummary": "Una crisis exige diagnostico amplio y decisiones coordinadas."
+  },
+  {
+    "id": "decisions-006",
+    "categoryId": "decisions",
+    "type": "question",
+    "title": "Informacion imperfecta",
+    "context": "La direccion debe decidir una licitacion internacional con datos incompletos sobre demanda futura.",
+    "question": "Que afirmacion es mas correcta?",
+    "options": [
+      { "id": "A", "text": "No debe decidir hasta tener certeza absoluta.", "isCorrect": false, "feedback": "En gestion rara vez existe certeza total; esperar puede tener costo.", "stockImpact": -5 },
+      { "id": "B", "text": "Debe decidir al azar porque falta informacion.", "isCorrect": false, "feedback": "La incertidumbre no justifica abandonar el analisis.", "stockImpact": -8 },
+      { "id": "C", "text": "Debe usar la mejor informacion disponible y explicitar supuestos.", "isCorrect": true, "feedback": "Permite actuar con responsabilidad y revisar la decision si cambian las condiciones.", "stockImpact": 6 },
+      { "id": "D", "text": "Debe elegir siempre la opcion mas conservadora.", "isCorrect": false, "feedback": "La opcion mas conservadora no siempre maximiza valor ni reduce todos los riesgos.", "stockImpact": -4 }
+    ],
+    "correctSummary": "Decidir bajo incertidumbre implica supuestos claros y revision continua."
+  },
+  {
+    "id": "leadership-001",
+    "categoryId": "leadership",
+    "type": "decision",
+    "title": "Conflicto entre mantenimiento y produccion",
+    "context": "Produccion pide seguir operando y mantenimiento advierte riesgo de falla en un equipo clave.",
+    "question": "Que deberia hacer el lider de planta?",
+    "options": [
+      { "id": "A", "text": "Dar la razon siempre a produccion por su impacto inmediato.", "isCorrect": false, "feedback": "Ignora riesgos tecnicos y puede aumentar costos futuros.", "stockImpact": -7 },
+      { "id": "B", "text": "Reunir datos, escuchar a ambos equipos y acordar una accion segura.", "isCorrect": true, "feedback": "El liderazgo efectivo integra perspectivas y prioriza decisiones sustentadas.", "stockImpact": 8 },
+      { "id": "C", "text": "Evitar intervenir para que los equipos resuelvan solos.", "isCorrect": false, "feedback": "La falta de intervencion puede escalar el conflicto y retrasar la solucion.", "stockImpact": -5 },
+      { "id": "D", "text": "Sancionar a ambos equipos por discutir.", "isCorrect": false, "feedback": "El desacuerdo tecnico puede ser valioso si se gestiona correctamente.", "stockImpact": -6 }
+    ],
+    "correctSummary": "Un lider transforma tensiones en decisiones basadas en informacion y seguridad."
+  },
+  {
+    "id": "leadership-002",
+    "categoryId": "leadership",
+    "type": "question",
+    "title": "Liderazgo situacional",
+    "context": "Un equipo nuevo necesita instrucciones claras; otro equipo experto pide autonomia para resolver mejoras.",
+    "question": "Que enfoque aplica mejor?",
+    "options": [
+      { "id": "A", "text": "Usar el mismo estilo con todos los equipos.", "isCorrect": false, "feedback": "La madurez y experiencia del equipo modifican el estilo mas conveniente.", "stockImpact": -4 },
+      { "id": "B", "text": "Adaptar direccion y apoyo segun capacidades y compromiso.", "isCorrect": true, "feedback": "El liderazgo situacional ajusta el estilo al nivel de desarrollo del equipo.", "stockImpact": 6 },
+      { "id": "C", "text": "Nunca delegar decisiones.", "isCorrect": false, "feedback": "La delegacion adecuada desarrolla capacidad y compromiso.", "stockImpact": -5 },
+      { "id": "D", "text": "Delegar todo incluso a equipos sin experiencia.", "isCorrect": false, "feedback": "Delegar sin preparar puede generar errores y frustracion.", "stockImpact": -5 }
+    ],
+    "correctSummary": "El estilo de liderazgo debe ajustarse al contexto y al equipo."
+  },
+  {
+    "id": "leadership-003",
+    "categoryId": "leadership",
+    "type": "decision",
+    "title": "Equipo multicultural",
+    "context": "Un proyecto ficticio une especialistas de Argentina, Mexico e Italia con diferentes formas de comunicarse.",
+    "question": "Que accion ayuda mas al equipo?",
+    "options": [
+      { "id": "A", "text": "Definir acuerdos de trabajo, canales y reglas de reunion.", "isCorrect": true, "feedback": "Los acuerdos reducen malentendidos y facilitan colaboracion multicultural.", "stockImpact": 7 },
+      { "id": "B", "text": "Permitir que cada persona trabaje sin coordinacion.", "isCorrect": false, "feedback": "La autonomia sin coordinacion puede duplicar esfuerzos y crear conflictos.", "stockImpact": -5 },
+      { "id": "C", "text": "Usar solo comunicacion informal.", "isCorrect": false, "feedback": "Lo informal ayuda, pero un proyecto complejo necesita trazabilidad y claridad.", "stockImpact": -4 },
+      { "id": "D", "text": "Eliminar diferencias culturales del debate.", "isCorrect": false, "feedback": "Ignorar diferencias no las resuelve; conviene reconocerlas y gestionarlas.", "stockImpact": -6 }
+    ],
+    "correctSummary": "Los equipos diversos necesitan reglas claras y respeto por diferencias."
+  },
+  {
+    "id": "leadership-004",
+    "categoryId": "leadership",
+    "type": "question",
+    "title": "Conflicto funcional",
+    "context": "Dos areas discuten por prioridades, pero la conversacion revela riesgos que nadie habia visto.",
+    "question": "Como puede interpretarse el conflicto?",
+    "options": [
+      { "id": "A", "text": "Siempre es negativo y debe eliminarse.", "isCorrect": false, "feedback": "No todo conflicto es destructivo; puede mejorar decisiones si se gestiona bien.", "stockImpact": -5 },
+      { "id": "B", "text": "Puede ser funcional si mejora analisis y coordinacion.", "isCorrect": true, "feedback": "El conflicto funcional permite contrastar ideas y detectar problemas.", "stockImpact": 6 },
+      { "id": "C", "text": "Demuestra falta total de liderazgo.", "isCorrect": false, "feedback": "La existencia de desacuerdo no implica necesariamente ausencia de liderazgo.", "stockImpact": -4 },
+      { "id": "D", "text": "Debe ocultarse ante la gerencia.", "isCorrect": false, "feedback": "Ocultar tensiones relevantes impide resolver causas reales.", "stockImpact": -6 }
+    ],
+    "correctSummary": "El conflicto bien canalizado puede aportar aprendizaje y mejores decisiones."
+  },
+  {
+    "id": "leadership-005",
+    "categoryId": "leadership",
+    "type": "decision",
+    "title": "Motivacion en turno nocturno",
+    "context": "Un equipo de turno nocturno percibe poco reconocimiento y baja participacion en mejoras.",
+    "question": "Que medida es mas adecuada?",
+    "options": [
+      { "id": "A", "text": "Escuchar necesidades, reconocer aportes y abrir espacios de mejora.", "isCorrect": true, "feedback": "La motivacion aumenta cuando hay participacion, reconocimiento y sentido del trabajo.", "stockImpact": 7 },
+      { "id": "B", "text": "Exigir mas resultados sin dialogo.", "isCorrect": false, "feedback": "La presion aislada puede aumentar resistencia y desgaste.", "stockImpact": -6 },
+      { "id": "C", "text": "Rotar a todos sin consultar ni planificar.", "isCorrect": false, "feedback": "Una rotacion brusca puede empeorar clima y operacion.", "stockImpact": -5 },
+      { "id": "D", "text": "Suponer que el salario resuelve toda motivacion.", "isCorrect": false, "feedback": "La compensacion importa, pero tambien reconocimiento, autonomia y pertenencia.", "stockImpact": -4 }
+    ],
+    "correctSummary": "La motivacion combina condiciones, reconocimiento y participacion real."
+  },
+  {
+    "id": "leadership-006",
+    "categoryId": "leadership",
+    "type": "question",
+    "title": "Poder experto",
+    "context": "Una ingeniera es escuchada por sus pares porque domina un proceso critico, aunque no tiene cargo formal.",
+    "question": "Que base de poder predomina?",
+    "options": [
+      { "id": "A", "text": "Poder coercitivo.", "isCorrect": false, "feedback": "No se basa en castigos sino en conocimiento reconocido.", "stockImpact": -3 },
+      { "id": "B", "text": "Poder experto.", "isCorrect": true, "feedback": "El poder experto surge de capacidades y conocimientos valorados por otros.", "stockImpact": 5 },
+      { "id": "C", "text": "Poder legal exclusivamente.", "isCorrect": false, "feedback": "No se describe autoridad formal como fuente principal.", "stockImpact": -3 },
+      { "id": "D", "text": "Poder de recompensa.", "isCorrect": false, "feedback": "No se menciona capacidad de entregar premios o beneficios.", "stockImpact": -3 }
+    ],
+    "correctSummary": "La influencia tambien puede surgir del conocimiento, no solo del cargo."
+  },
+  {
+    "id": "structure-001",
+    "categoryId": "structure",
+    "type": "decision",
+    "title": "Duplicacion de tareas",
+    "context": "Dos areas preparan reportes similares para la misma decision comercial y generan datos contradictorios.",
+    "question": "Que conviene hacer?",
+    "options": [
+      { "id": "A", "text": "Definir responsables, fuente unica de datos y circuito de aprobacion.", "isCorrect": true, "feedback": "Clarifica roles, reduce duplicacion y mejora la calidad de la informacion.", "stockImpact": 7 },
+      { "id": "B", "text": "Pedir mas reportes para comparar.", "isCorrect": false, "feedback": "Mas reportes sin responsabilidades claras aumentan ruido y retraso.", "stockImpact": -5 },
+      { "id": "C", "text": "Eliminar una de las areas sin analisis.", "isCorrect": false, "feedback": "La reduccion estructural sin diagnostico puede destruir capacidades utiles.", "stockImpact": -6 },
+      { "id": "D", "text": "Aceptar los datos contradictorios como normales.", "isCorrect": false, "feedback": "La contradiccion sin resolucion afecta decisiones y confianza.", "stockImpact": -4 }
+    ],
+    "correctSummary": "La estructura debe aclarar responsabilidades y flujos de informacion."
+  },
+  {
+    "id": "structure-002",
+    "categoryId": "structure",
+    "type": "question",
+    "title": "Tramo de control",
+    "context": "Un jefe directo coordina 22 personas con tareas complejas y reportes constantes.",
+    "question": "Que concepto ayuda a analizar el problema?",
+    "options": [
+      { "id": "A", "text": "Tramo de control.", "isCorrect": true, "feedback": "El tramo de control observa cuantas personas dependen de un responsable y si puede coordinarlas eficazmente.", "stockImpact": 5 },
+      { "id": "B", "text": "Publicidad institucional.", "isCorrect": false, "feedback": "No se trata de imagen externa sino de diseno organizacional.", "stockImpact": -3 },
+      { "id": "C", "text": "Integracion vertical de mercado.", "isCorrect": false, "feedback": "Ese concepto no explica la cantidad de reportes directos.", "stockImpact": -3 },
+      { "id": "D", "text": "Precio de transferencia.", "isCorrect": false, "feedback": "El precio de transferencia es financiero/contable, no de supervision directa.", "stockImpact": -4 }
+    ],
+    "correctSummary": "El tramo de control afecta coordinacion, seguimiento y calidad del liderazgo."
+  },
+  {
+    "id": "structure-003",
+    "categoryId": "structure",
+    "type": "decision",
+    "title": "Comunicacion entre planta y comercial",
+    "context": "Comercial promete plazos agresivos sin confirmar capacidad de planta.",
+    "question": "Que mecanismo mejora la coordinacion?",
+    "options": [
+      { "id": "A", "text": "Reuniones periodicas de planificacion con datos compartidos.", "isCorrect": true, "feedback": "Integra demanda, capacidad y compromisos antes de prometer al cliente.", "stockImpact": 8 },
+      { "id": "B", "text": "Que comercial decida siempre porque trata con clientes.", "isCorrect": false, "feedback": "La mirada del cliente es clave, pero necesita factibilidad operativa.", "stockImpact": -5 },
+      { "id": "C", "text": "Que planta bloquee todo pedido exigente.", "isCorrect": false, "feedback": "La proteccion excesiva reduce flexibilidad comercial.", "stockImpact": -4 },
+      { "id": "D", "text": "Usar mensajes informales sin registro.", "isCorrect": false, "feedback": "Los compromisos relevantes requieren trazabilidad y datos compartidos.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La coordinacion formal reduce promesas inviables y mejora servicio."
+  },
+  {
+    "id": "structure-004",
+    "categoryId": "structure",
+    "type": "question",
+    "title": "Estructura matricial",
+    "context": "Un profesional reporta a un gerente funcional y a un lider de proyecto internacional.",
+    "question": "Que desafio es tipico de una estructura matricial?",
+    "options": [
+      { "id": "A", "text": "Doble dependencia y posibles conflictos de prioridad.", "isCorrect": true, "feedback": "La matriz facilita integracion, pero exige claridad para resolver prioridades cruzadas.", "stockImpact": 5 },
+      { "id": "B", "text": "Ausencia total de coordinacion.", "isCorrect": false, "feedback": "La matriz busca justamente coordinar funciones y proyectos.", "stockImpact": -4 },
+      { "id": "C", "text": "Imposibilidad de trabajar por proyectos.", "isCorrect": false, "feedback": "La estructura matricial suele usarse para proyectos complejos.", "stockImpact": -3 },
+      { "id": "D", "text": "Eliminacion de toda autoridad funcional.", "isCorrect": false, "feedback": "La autoridad funcional permanece, combinada con autoridad de proyecto.", "stockImpact": -3 }
+    ],
+    "correctSummary": "La matriz requiere acuerdos claros para manejar doble reporte."
+  },
+  {
+    "id": "structure-005",
+    "categoryId": "structure",
+    "type": "decision",
+    "title": "Informacion critica dispersa",
+    "context": "Datos de calidad, costos y entregas estan en archivos separados y cada area usa definiciones distintas.",
+    "question": "Que decision mejora la comunicacion organizacional?",
+    "options": [
+      { "id": "A", "text": "Unificar definiciones, tableros y responsables de actualizacion.", "isCorrect": true, "feedback": "La informacion comun reduce discusiones sobre datos y enfoca energia en decisiones.", "stockImpact": 7 },
+      { "id": "B", "text": "Permitir que cada area mantenga sus propios criterios.", "isCorrect": false, "feedback": "Los criterios incompatibles dificultan comparacion y accion coordinada.", "stockImpact": -5 },
+      { "id": "C", "text": "Eliminar indicadores para evitar conflictos.", "isCorrect": false, "feedback": "Sin indicadores baja la capacidad de gestion y aprendizaje.", "stockImpact": -7 },
+      { "id": "D", "text": "Enviar todos los datos por correo sin estructura.", "isCorrect": false, "feedback": "Mas informacion sin organizacion puede saturar y confundir.", "stockImpact": -4 }
+    ],
+    "correctSummary": "La comunicacion efectiva necesita datos compartidos, claros y responsables."
+  },
+  {
+    "id": "structure-006",
+    "categoryId": "structure",
+    "type": "question",
+    "title": "Centralizacion",
+    "context": "Todas las compras menores de una planta deben aprobarse en la direccion corporativa.",
+    "question": "Que efecto probable tiene una centralizacion excesiva?",
+    "options": [
+      { "id": "A", "text": "Mayor velocidad en todas las decisiones locales.", "isCorrect": false, "feedback": "La centralizacion excesiva suele demorar decisiones operativas simples.", "stockImpact": -4 },
+      { "id": "B", "text": "Demoras y menor autonomia en problemas rutinarios.", "isCorrect": true, "feedback": "Concentrar aprobaciones puede mejorar control, pero tambien crear cuellos de botella.", "stockImpact": 5 },
+      { "id": "C", "text": "Eliminacion automatica de errores.", "isCorrect": false, "feedback": "Centralizar no garantiza mejores decisiones si falta informacion local.", "stockImpact": -3 },
+      { "id": "D", "text": "Desaparicion de la jerarquia.", "isCorrect": false, "feedback": "La centralizacion aumenta, no elimina, el peso jerarquico.", "stockImpact": -3 }
+    ],
+    "correctSummary": "El equilibrio entre control y autonomia depende del tipo de decision."
+  },
+  {
+    "id": "innovation-001",
+    "categoryId": "innovation",
+    "type": "decision",
+    "title": "Automatizacion de la produccion",
+    "context": "Una planta ficticia evalua incorporar inteligencia artificial para automatizar parte de la produccion, con preocupacion laboral.",
+    "question": "Que deberia hacer la empresa?",
+    "options": [
+      { "id": "A", "text": "Implementar la tecnologia inmediatamente y reducir personal.", "isCorrect": false, "feedback": "Puede mejorar costos de corto plazo, pero ignora impacto humano y aumenta resistencia.", "stockImpact": -10 },
+      { "id": "B", "text": "Rechazar la implementacion para evitar conflictos.", "isCorrect": false, "feedback": "Evitar la tecnologia reduce conflicto inmediato, pero perjudica competitividad.", "stockImpact": -6 },
+      { "id": "C", "text": "Incorporarla progresivamente, capacitando y reasignando personal.", "isCorrect": true, "feedback": "Combina innovacion, planificacion y responsabilidad organizacional.", "stockImpact": 8 },
+      { "id": "D", "text": "Delegar completamente la decision a los trabajadores.", "isCorrect": false, "feedback": "La participacion es importante, pero la direccion no puede abandonar una decision estrategica.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La incorporacion progresiva equilibra competitividad e impacto humano."
+  },
+  {
+    "id": "innovation-002",
+    "categoryId": "innovation",
+    "type": "question",
+    "title": "Resistencia al cambio",
+    "context": "Un nuevo sistema de gestion genera rechazo porque cambia rutinas de supervisores con mucha experiencia.",
+    "question": "Que accion reduce mejor la resistencia?",
+    "options": [
+      { "id": "A", "text": "Explicar motivos, capacitar y sumar referentes internos.", "isCorrect": true, "feedback": "La participacion y la preparacion reducen incertidumbre y aumentan adopcion.", "stockImpact": 7 },
+      { "id": "B", "text": "Imponerlo sin capacitacion para acelerar.", "isCorrect": false, "feedback": "La imposicion puede acelerar el calendario pero deteriora adopcion real.", "stockImpact": -7 },
+      { "id": "C", "text": "Cancelar el cambio ante la primera queja.", "isCorrect": false, "feedback": "La resistencia no siempre indica que el cambio sea incorrecto.", "stockImpact": -5 },
+      { "id": "D", "text": "Ocultar la implementacion hasta ultimo momento.", "isCorrect": false, "feedback": "La sorpresa aumenta ansiedad y rumores.", "stockImpact": -6 }
+    ],
+    "correctSummary": "Gestionar el cambio exige comunicacion, participacion y aprendizaje."
+  },
+  {
+    "id": "innovation-003",
+    "categoryId": "innovation",
+    "type": "decision",
+    "title": "Piloto tecnologico",
+    "context": "Un proveedor propone sensores industriales para anticipar fallas en maquinaria critica.",
+    "question": "Cual es la mejor forma de avanzar?",
+    "options": [
+      { "id": "A", "text": "Comprar sensores para todas las plantas sin prueba.", "isCorrect": false, "feedback": "Escalar sin validar puede generar costos y frustracion.", "stockImpact": -7 },
+      { "id": "B", "text": "Hacer un piloto con indicadores de mantenimiento y aprendizaje.", "isCorrect": true, "feedback": "El piloto valida valor tecnico y organizacional antes de escalar.", "stockImpact": 8 },
+      { "id": "C", "text": "Rechazarlo porque el metodo actual funciona.", "isCorrect": false, "feedback": "El desempeno actual no elimina oportunidades de mejora.", "stockImpact": -5 },
+      { "id": "D", "text": "Delegar todo al proveedor sin equipo interno.", "isCorrect": false, "feedback": "Sin apropiacion interna se pierde aprendizaje y control.", "stockImpact": -6 }
+    ],
+    "correctSummary": "Los pilotos permiten innovar con evidencia y menor riesgo."
+  },
+  {
+    "id": "innovation-004",
+    "categoryId": "innovation",
+    "type": "question",
+    "title": "Mejora continua",
+    "context": "Operarios proponen pequenos cambios para reducir desperdicio en un proceso repetitivo.",
+    "question": "Que principio esta mas relacionado?",
+    "options": [
+      { "id": "A", "text": "Mejora continua con participacion de quienes conocen el proceso.", "isCorrect": true, "feedback": "Las mejoras incrementales aprovechan conocimiento operativo y aprendizaje permanente.", "stockImpact": 6 },
+      { "id": "B", "text": "Centralizacion absoluta de ideas.", "isCorrect": false, "feedback": "La mejora continua se fortalece con aportes cercanos al proceso.", "stockImpact": -4 },
+      { "id": "C", "text": "Innovacion solo como grandes inventos.", "isCorrect": false, "feedback": "Innovar tambien incluye mejoras pequenas y sostenidas.", "stockImpact": -3 },
+      { "id": "D", "text": "Eliminacion de mediciones.", "isCorrect": false, "feedback": "Medir ayuda a verificar si la mejora funciona.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La mejora continua convierte aprendizajes pequenos en ventajas acumuladas."
+  },
+  {
+    "id": "innovation-005",
+    "categoryId": "innovation",
+    "type": "decision",
+    "title": "Digitalizacion de compras",
+    "context": "La empresa quiere digitalizar solicitudes de compra para reducir papel y mejorar trazabilidad.",
+    "question": "Que implementacion es mas efectiva?",
+    "options": [
+      { "id": "A", "text": "Activar el sistema sin mapear procesos actuales.", "isCorrect": false, "feedback": "Digitalizar desorden puede trasladar problemas al nuevo sistema.", "stockImpact": -6 },
+      { "id": "B", "text": "Mapear procesos, simplificar pasos, capacitar y medir adopcion.", "isCorrect": true, "feedback": "La tecnologia aporta mas cuando acompana redisenos y aprendizaje.", "stockImpact": 7 },
+      { "id": "C", "text": "Mantener el papel como respaldo obligatorio permanente.", "isCorrect": false, "feedback": "Duplicar soportes indefinidamente reduce beneficios y genera trabajo extra.", "stockImpact": -4 },
+      { "id": "D", "text": "Permitir que cada area use una herramienta distinta.", "isCorrect": false, "feedback": "Herramientas inconexas afectan trazabilidad y control.", "stockImpact": -5 }
+    ],
+    "correctSummary": "La digitalizacion efectiva combina proceso, tecnologia y adopcion."
+  },
+  {
+    "id": "innovation-006",
+    "categoryId": "innovation",
+    "type": "question",
+    "title": "Cambio incremental y radical",
+    "context": "Una mejora reduce tiempos de inspeccion un 4%, mientras otra propuesta reemplaza por completo el metodo de control.",
+    "question": "Que diferencia conceptual aparece?",
+    "options": [
+      { "id": "A", "text": "Cambio incremental versus cambio radical.", "isCorrect": true, "feedback": "El primero mejora gradualmente; el segundo modifica de forma profunda el modo de trabajar.", "stockImpact": 5 },
+      { "id": "B", "text": "Control informal versus rumor.", "isCorrect": false, "feedback": "El caso compara magnitud de cambios, no canales informales.", "stockImpact": -3 },
+      { "id": "C", "text": "Motivacion extrinseca versus salario.", "isCorrect": false, "feedback": "No se centra en incentivos sino en tipos de cambio.", "stockImpact": -3 },
+      { "id": "D", "text": "Estructura simple versus burocracia mecanica.", "isCorrect": false, "feedback": "No describe configuraciones estructurales completas.", "stockImpact": -3 }
+    ],
+    "correctSummary": "Distinguir magnitud del cambio ayuda a planificar gestion y riesgos."
+  }
+]

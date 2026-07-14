@@ -1,0 +1,34 @@
+# Techint: Carrera Empresarial
+
+Juego de mesa virtual local para la materia Organizacion y Gestion Empresarial. Participan entre 2 y 4 jugadores en un mismo dispositivo, respondiendo decisiones ficticias sobre gestion de una empresa industrial internacional.
+
+## Instalacion
+
+```bash
+npm install
+```
+
+## Ejecutar en desarrollo
+
+```bash
+npm run dev
+```
+
+## Crear build
+
+```bash
+npm run build
+```
+
+## Reglas principales
+
+- Cada jugador representa una direccion empresarial.
+- Antes de iniciar, todos lanzan el dado para definir el orden; los empates se resuelven solo entre los empatados.
+- El tablero tiene 40 casillas y el movimiento vuelve a la casilla 1 despues de superar la 40.
+- En casillas comunes, una respuesta correcta avanza dos casillas adicionales sin generar otra pregunta.
+- En casillas estrella, una respuesta correcta permite obtener, robar o quitar el logro de la categoria segun los rivales presentes.
+- Gana quien obtiene un logro de cada categoria cargada en `src/data/categories.json`.
+- El valor de acciones empieza en 100 y sube o baja porcentualmente segun cada respuesta.
+- La partida se conserva en LocalStorage para continuar despues de actualizar la pagina.
+
+El juego no usa backend, base de datos, autenticacion ni APIs externas.

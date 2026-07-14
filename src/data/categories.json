@@ -1,0 +1,57 @@
+[
+  {
+    "id": "culture",
+    "name": "Cultura organizacional",
+    "description": "Valores, habitos y criterios compartidos que orientan el comportamiento de una organizacion industrial.",
+    "color": "#F97316",
+    "icon": "UsersRound",
+    "achievement": {
+      "name": "Constructor de cultura",
+      "description": "Integra valores, seguridad, aprendizaje y compromiso colectivo."
+    }
+  },
+  {
+    "id": "decisions",
+    "name": "Toma de decisiones",
+    "description": "Analisis, criterios y responsabilidad directiva frente a escenarios complejos.",
+    "color": "#38BDF8",
+    "icon": "GitBranch",
+    "achievement": {
+      "name": "Estratega ejecutivo",
+      "description": "Elige con informacion, criterio y vision de largo plazo."
+    }
+  },
+  {
+    "id": "leadership",
+    "name": "Grupos, liderazgo y conflictos",
+    "description": "Coordinacion de equipos, estilos de liderazgo y gestion constructiva de tensiones.",
+    "color": "#A78BFA",
+    "icon": "Handshake",
+    "achievement": {
+      "name": "Lider de equipos",
+      "description": "Conduce grupos diversos y transforma conflictos en acuerdos."
+    }
+  },
+  {
+    "id": "structure",
+    "name": "Estructura y comunicacion",
+    "description": "Diseno organizacional, flujos de informacion y coordinacion entre areas.",
+    "color": "#22C55E",
+    "icon": "Network",
+    "achievement": {
+      "name": "Arquitecto organizacional",
+      "description": "Ordena roles, responsabilidades y canales de comunicacion."
+    }
+  },
+  {
+    "id": "innovation",
+    "name": "Innovacion y gestion del cambio",
+    "description": "Tecnologia, mejora continua y adaptacion responsable ante nuevos desafios.",
+    "color": "#3B82F6",
+    "icon": "Cpu",
+    "achievement": {
+      "name": "Lider de la innovacion",
+      "description": "Equilibra competitividad, aprendizaje y cambio organizacional."
+    }
+  }
+]
