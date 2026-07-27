@@ -150,6 +150,7 @@ function applyQuestionResult(state, action) {
   const baseResult = {
     option: selected,
     isCorrect,
+    bonusSteps: isCorrect ? 2 : 0,
     feedback: selected.feedback,
     correctSummary: state.currentQuestion.correctSummary,
     correctOption,
@@ -170,9 +171,19 @@ function applyQuestionResult(state, action) {
     };
   }
 
+  const playerBeforeBonus = players.find((entry) => entry.id === player.id);
+  const eligibleRivals = tile.isStar
+    ? getEligibleRivals(players, playerBeforeBonus, tile.categoryId)
+    : [];
+
+  players = players.map((entry) =>
+    entry.id === player.id
+      ? { ...entry, position: moveCircular(entry.position, 2) }
+      : entry,
+  );
+
   if (tile.isStar) {
     const currentPlayer = players.find((entry) => entry.id === player.id);
-    const eligibleRivals = getEligibleRivals(players, currentPlayer, tile.categoryId);
     const playerHasAchievement = currentPlayer.achievements.includes(tile.categoryId);
 
     if (eligibleRivals.length > 0) {
@@ -215,16 +226,10 @@ function applyQuestionResult(state, action) {
     };
   }
 
-  const movedPlayers = players.map((entry) =>
-    entry.id === player.id
-      ? { ...entry, position: moveCircular(entry.position, 2) }
-      : entry,
-  );
-
   return {
     ...state,
-    players: movedPlayers,
-    lastResult: { ...baseResult, achievementEvent: "bonus-move" },
+    players,
+    lastResult: baseResult,
     currentQuestion: null,
   };
 }
@@ -342,6 +347,15 @@ function reducer(state, action) {
       };
     }
     case "NEXT_TURN":
+      if (state.lastResult?.isCorrect) {
+        return {
+          ...state,
+          pendingRoll: null,
+          currentQuestion: null,
+          lastResult: null,
+          pendingAchievement: null,
+        };
+      }
       return getNextTurnState(state, state.players);
     case "RESET_GAME":
       localStorage.removeItem(STORAGE_KEY);

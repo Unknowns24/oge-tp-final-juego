@@ -10,8 +10,6 @@ function eventText(event) {
       return "Logro transferido desde un rival presente.";
     case "removed":
       return "Logro eliminado a un rival presente.";
-    case "bonus-move":
-      return "Respuesta correcta: avanzaste dos casillas adicionales.";
     case "already-owned":
       return "Ya tenias este logro. No se acumula dos veces.";
     default:
@@ -54,7 +52,15 @@ export default function ResultModal({ result, onContinue }) {
             {eventText(result.achievementEvent)}
           </div>
         )}
-        <button type="button" onClick={onContinue}>Continuar</button>
+        {result.isCorrect && (
+          <div className={styles.event}>
+            <Sparkles size={18} />
+            Avanzaste dos casillas adicionales y conservas el turno.
+          </div>
+        )}
+        <button type="button" onClick={onContinue}>
+          {result.isCorrect ? "Volver a lanzar" : "Siguiente jugador"}
+        </button>
       </motion.section>
     </div>
   );

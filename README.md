@@ -25,8 +25,8 @@ npm run build
 - Cada jugador representa una direccion empresarial.
 - Antes de iniciar, todos lanzan el dado para definir el orden; los empates se resuelven solo entre los empatados.
 - El tablero tiene 40 casillas y el movimiento vuelve a la casilla 1 despues de superar la 40.
-- En casillas comunes, una respuesta correcta avanza dos casillas adicionales sin generar otra pregunta.
-- En casillas estrella, una respuesta correcta permite obtener, robar o quitar el logro de la categoria segun los rivales presentes.
+- Toda respuesta correcta avanza dos casillas adicionales y permite al mismo jugador volver a lanzar.
+- En casillas estrella, una respuesta correcta tambien permite obtener, robar o quitar el logro de la categoria segun los rivales presentes.
 - Gana quien obtiene un logro de cada categoria cargada en `src/data/categories.json`.
 - El valor de acciones empieza en 100 y sube o baja porcentualmente segun cada respuesta.
 - La partida se conserva en LocalStorage para continuar despues de actualizar la pagina.
