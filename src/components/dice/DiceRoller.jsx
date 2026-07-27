@@ -35,8 +35,16 @@ export default function DiceRoller({ disabled = false, label = "Lanzar dado", on
     >
       <motion.span
         className={styles.die}
-        animate={rolling ? { rotateX: [0, 180, 360], rotateY: [0, 180, 360], scale: [1, 1.12, 1] } : {}}
-        transition={{ duration: 0.65, repeat: rolling ? Infinity : 0 }}
+        animate={
+          rolling
+            ? { rotateX: [0, 180, 360], rotateY: [0, 180, 360], scale: [1, 1.12, 1] }
+            : { rotateX: 0, rotateY: 0, scale: 1 }
+        }
+        transition={
+          rolling
+            ? { duration: 0.65, ease: "linear", repeat: Infinity }
+            : { duration: 0.18, ease: "easeOut" }
+        }
       >
         {face}
       </motion.span>
