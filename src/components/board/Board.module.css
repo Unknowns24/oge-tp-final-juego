@@ -11,34 +11,79 @@
 }
 
 .grid {
+  --board-columns: 12;
+  --board-rows: 10;
+  --track-color: rgba(71, 85, 105, 0.38);
+  aspect-ratio: 12 / 10;
+  container-type: inline-size;
   display: grid;
   gap: 0.55rem;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--board-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--board-rows), minmax(0, 1fr));
   position: relative;
-  z-index: 2;
+}
+
+.grid::before {
+  border: calc((100cqi / var(--board-columns)) - 0.45rem) solid var(--track-color);
+  border-radius: 1.8rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 163, 184, 0.14),
+    0 0 32px rgba(56, 189, 248, 0.08);
+  content: "";
+  inset: calc(50cqi / var(--board-columns));
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
 }
 
 .boardCenter {
   align-items: center;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.88) 65%);
+  align-self: stretch;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(56, 189, 248, 0.2), transparent 42%),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.76), rgba(2, 8, 23, 0.9));
   border: 1px solid rgba(125, 211, 252, 0.18);
-  border-radius: 1rem;
+  border-radius: 1.35rem;
+  box-shadow: inset 0 0 42px rgba(56, 189, 248, 0.05);
   color: rgba(226, 232, 240, 0.28);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  grid-column: 2 / -2;
+  grid-row: 2 / -2;
   justify-content: center;
-  left: 19%;
-  padding: 1rem;
-  position: absolute;
-  right: 19%;
-  top: 38%;
+  margin: 0.35rem;
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: center;
   z-index: 1;
+}
+
+.centerIcons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.55rem, 2vw, 1rem);
+  justify-content: center;
+}
+
+.centerIcons svg {
+  height: clamp(1.1rem, 2.5vw, 2rem);
+  width: clamp(1.1rem, 2.5vw, 2rem);
 }
 
 .boardCenter strong {
   color: rgba(226, 232, 240, 0.5);
-  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-size: clamp(0.72rem, 2vw, 1.05rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.boardCenter > span {
+  color: rgba(125, 211, 252, 0.38);
+  font-size: clamp(0.62rem, 1.5vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -48,10 +93,22 @@
   }
 
   .grid {
+    --board-columns: 8;
+    --board-rows: 14;
+    aspect-ratio: 8 / 14;
     gap: 0.35rem;
   }
 
   .boardCenter {
-    display: none;
+    margin: 0.2rem;
+    padding: 0.75rem;
+  }
+
+  .centerIcons {
+    max-width: 8rem;
+  }
+
+  .boardCenter strong {
+    max-width: 10rem;
   }
 }

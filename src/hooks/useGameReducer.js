@@ -12,7 +12,7 @@ export const STORAGE_KEY = "techint-carrera-empresarial-save-v1";
 const palette = PLAYER_COLORS.map((option) => option.value);
 const avatars = PLAYER_AVATARS.map((option) => option.value);
 
-const baseState = {
+export const initialGameState = {
   phase: "setup",
   players: [],
   turnIndex: 0,
@@ -55,6 +55,47 @@ function getNextTurnState(state, players) {
     lastResult: null,
     pendingAchievement: null,
   };
+}
+
+function getQuestionUpdate(state, position) {
+  const tile = getTile(state.board, position);
+  const usedIds = state.usedDecisionIdsByCategory[tile.categoryId] || [];
+  const decision = getDecisionForCategory(decisions, tile.categoryId, usedIds);
+
+  return {
+    currentQuestion: decision,
+    usedDecisionIdsByCategory: {
+      ...state.usedDecisionIdsByCategory,
+      [tile.categoryId]: [...usedIds.slice(-4), decision.id],
+    },
+  };
+}
+
+function normalizeLoadedState(savedState) {
+  const board = buildBoard(categories);
+  let normalized = {
+    ...savedState,
+    board,
+    isAnimatingMove: false,
+    lastResult:
+      savedState.lastResult?.isCorrect && savedState.lastResult.bonusMovePending == null
+        ? { ...savedState.lastResult, bonusMovePending: false }
+        : savedState.lastResult,
+  };
+
+  if (
+    savedState.isAnimatingMove
+    && !normalized.currentQuestion
+    && !normalized.lastResult
+    && normalized.players?.[normalized.turnIndex]?.position
+  ) {
+    normalized = {
+      ...normalized,
+      ...getQuestionUpdate(normalized, normalized.players[normalized.turnIndex].position),
+    };
+  }
+
+  return normalized;
 }
 
 function sortByRollHistory(players, history) {
@@ -152,6 +193,7 @@ function applyQuestionResult(state, action) {
     option: selected,
     isCorrect,
     bonusSteps: isCorrect ? 2 : 0,
+    bonusMovePending: isCorrect,
     feedback: selected.feedback,
     correctSummary: state.currentQuestion.correctSummary,
     correctOption,
@@ -176,12 +218,6 @@ function applyQuestionResult(state, action) {
   const eligibleRivals = tile.isStar
     ? getEligibleRivals(players, playerBeforeBonus, tile.categoryId)
     : [];
-
-  players = players.map((entry) =>
-    entry.id === player.id
-      ? { ...entry, position: moveCircular(entry.position, 2) }
-      : entry,
-  );
 
   if (tile.isStar) {
     const currentPlayer = players.find((entry) => entry.id === player.id);
@@ -235,12 +271,12 @@ function applyQuestionResult(state, action) {
   };
 }
 
-function reducer(state, action) {
+export function gameReducer(state, action) {
   switch (action.type) {
     case "START_ORDER": {
       const players = createPlayers(action.players);
       return {
-        ...baseState,
+        ...initialGameState,
         phase: "ordering",
         players,
         orderRolls: {
@@ -255,10 +291,10 @@ function reducer(state, action) {
       };
     }
     case "LOAD_GAME":
-      return { ...action.state, board: buildBoard(categories) };
+      return normalizeLoadedState(action.state);
     case "CLEAR_SAVE":
       localStorage.removeItem(STORAGE_KEY);
-      return baseState;
+      return initialGameState;
     case "ROLL_ORDER":
       return reduceOrderRoll(state, action);
     case "BEGIN_GAME":
@@ -298,6 +334,13 @@ function reducer(state, action) {
         currentQuestion: null,
         lastResult: null,
       };
+    case "BEGIN_BONUS_MOVE":
+      return {
+        ...state,
+        isAnimatingMove: true,
+        currentQuestion: null,
+        lastResult: null,
+      };
     case "ADVANCE_STEP": {
       const player = state.players[state.turnIndex];
       return {
@@ -309,17 +352,18 @@ function reducer(state, action) {
     }
     case "FINISH_MOVE": {
       const player = state.players[state.turnIndex];
-      const tile = getTile(state.board, player.position);
-      const usedIds = state.usedDecisionIdsByCategory[tile.categoryId] || [];
-      const decision = getDecisionForCategory(decisions, tile.categoryId, usedIds);
       return {
         ...state,
         isAnimatingMove: false,
-        currentQuestion: decision,
-        usedDecisionIdsByCategory: {
-          ...state.usedDecisionIdsByCategory,
-          [tile.categoryId]: [...usedIds.slice(-4), decision.id],
-        },
+        ...getQuestionUpdate(state, player.position),
+      };
+    }
+    case "OPEN_CURRENT_QUESTION": {
+      const player = state.players[state.turnIndex];
+      return {
+        ...state,
+        lastResult: null,
+        ...getQuestionUpdate(state, player.position),
       };
     }
     case "ANSWER_QUESTION":
@@ -348,19 +392,10 @@ function reducer(state, action) {
       };
     }
     case "NEXT_TURN":
-      if (state.lastResult?.isCorrect) {
-        return {
-          ...state,
-          pendingRoll: null,
-          currentQuestion: null,
-          lastResult: null,
-          pendingAchievement: null,
-        };
-      }
       return getNextTurnState(state, state.players);
     case "RESET_GAME":
       localStorage.removeItem(STORAGE_KEY);
-      return baseState;
+      return initialGameState;
     default:
       return state;
   }
@@ -376,10 +411,10 @@ export function loadSavedGame() {
 }
 
 export function useGameReducer() {
-  const [state, dispatch] = useReducer(reducer, baseState);
+  const [state, dispatch] = useReducer(gameReducer, initialGameState);
 
   useEffect(() => {
-    if (state.phase === "playing" || state.phase === "final") {
+    if ((state.phase === "playing" || state.phase === "final") && !state.isAnimatingMove) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
   }, [state]);

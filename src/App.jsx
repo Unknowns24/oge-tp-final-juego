@@ -178,14 +178,32 @@ function GameScreen({ state, dispatch, categories }) {
     : null;
   const missing = categories.filter((category) => !currentPlayer.achievements.includes(category.id));
 
-  async function handleRoll(roll) {
-    dispatch({ type: "BEGIN_MOVE", roll });
-    for (let index = 0; index < roll; index += 1) {
+  async function animateMove(steps, beginAction) {
+    dispatch(beginAction);
+    for (let index = 0; index < steps; index += 1) {
       await new Promise((resolve) => window.setTimeout(resolve, 260));
       dispatch({ type: "ADVANCE_STEP" });
     }
     await new Promise((resolve) => window.setTimeout(resolve, 180));
     dispatch({ type: "FINISH_MOVE" });
+  }
+
+  async function handleRoll(roll) {
+    await animateMove(roll, { type: "BEGIN_MOVE", roll });
+  }
+
+  async function handleResultContinue() {
+    if (!state.lastResult?.isCorrect) {
+      dispatch({ type: "NEXT_TURN" });
+      return;
+    }
+
+    if (state.lastResult.bonusMovePending) {
+      await animateMove(2, { type: "BEGIN_BONUS_MOVE" });
+      return;
+    }
+
+    dispatch({ type: "OPEN_CURRENT_QUESTION" });
   }
 
   return (
@@ -206,8 +224,20 @@ function GameScreen({ state, dispatch, categories }) {
             <h2>{currentPlayer.name}</h2>
             <p>Casilla actual: {currentPlayer.position || "inicio"}</p>
             <DiceRoller
-              disabled={state.isAnimatingMove || Boolean(state.currentQuestion) || Boolean(state.lastResult) || Boolean(state.pendingAchievement)}
-              label={state.isAnimatingMove ? "Avanzando..." : "Lanzar turno"}
+              disabled={
+                state.isAnimatingMove
+                || Boolean(state.pendingRoll)
+                || Boolean(state.currentQuestion)
+                || Boolean(state.lastResult)
+                || Boolean(state.pendingAchievement)
+              }
+              label={
+                state.isAnimatingMove
+                  ? "Avanzando..."
+                  : state.pendingRoll
+                    ? `Dado utilizado: ${state.pendingRoll}`
+                    : "Lanzar turno"
+              }
               value={state.pendingRoll || 1}
               onRoll={handleRoll}
             />
@@ -252,7 +282,7 @@ function GameScreen({ state, dispatch, categories }) {
           />
         )}
         {state.lastResult && !state.pendingAchievement && state.phase === "playing" && (
-          <ResultModal result={state.lastResult} onContinue={() => dispatch({ type: "NEXT_TURN" })} />
+          <ResultModal result={state.lastResult} onContinue={handleResultContinue} />
         )}
       </AnimatePresence>
     </main>

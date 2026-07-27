@@ -55,11 +55,17 @@ export default function ResultModal({ result, onContinue }) {
         {result.isCorrect && (
           <div className={styles.event}>
             <Sparkles size={18} />
-            Avanzaste dos casillas adicionales y conservas el turno.
+            {result.bonusMovePending
+              ? "Avanzaras dos casillas y responderas en la casilla de llegada."
+              : "Continua respondiendo desde la casilla actual."}
           </div>
         )}
         <button type="button" onClick={onContinue}>
-          {result.isCorrect ? "Volver a lanzar" : "Siguiente jugador"}
+          {result.isCorrect
+            ? result.bonusMovePending
+              ? "Avanzar 2 casillas"
+              : "Responder en esta casilla"
+            : "Siguiente jugador"}
         </button>
       </motion.section>
     </div>
