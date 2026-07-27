@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import AvatarIcon from "../players/AvatarIcon";
 import AchievementBadge from "./AchievementBadge";
 import styles from "./RivalSelectModal.module.css";
 
@@ -24,7 +25,7 @@ export default function RivalSelectModal({ players, categories, pendingAchieveme
           {rivals.map((player) => (
             <article className={styles.rival} key={player.id} style={{ "--player": player.color }}>
               <div className={styles.identity}>
-                <span className={styles.avatar}>{player.name.slice(0, 1).toUpperCase()}</span>
+                <span className={styles.avatar}><AvatarIcon avatar={player.avatar} size={21} /></span>
                 <div>
                   <h3>{player.name}</h3>
                   <p>{player.achievements.length} logros</p>

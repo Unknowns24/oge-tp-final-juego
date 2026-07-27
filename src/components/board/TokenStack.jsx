@@ -1,3 +1,4 @@
+import AvatarIcon from "../players/AvatarIcon";
 import styles from "./TokenStack.module.css";
 
 export default function TokenStack({ players }) {
@@ -7,6 +8,7 @@ export default function TokenStack({ players }) {
     <div className={styles.stack} aria-label={`${players.length} fichas en esta casilla`}>
       {players.map((player, index) => (
         <span
+          aria-label={`Ficha de ${player.name}`}
           className={styles.token}
           key={player.id}
           style={{
@@ -15,7 +17,7 @@ export default function TokenStack({ players }) {
           }}
           title={player.name}
         >
-          {player.name.slice(0, 1).toUpperCase()}
+          <AvatarIcon avatar={player.avatar} size={13} />
         </span>
       ))}
     </div>

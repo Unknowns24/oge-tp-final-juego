@@ -1,5 +1,6 @@
 import { TrendingDown, TrendingUp } from "lucide-react";
 import AchievementBadge from "../achievements/AchievementBadge";
+import AvatarIcon from "./AvatarIcon";
 import StockSparkline from "./StockSparkline";
 import styles from "./PlayerPanel.module.css";
 
@@ -11,7 +12,7 @@ export default function PlayerPanel({ player, categories, active = false }) {
   return (
     <article className={`${styles.panel} ${active ? styles.active : ""}`} style={{ "--player": player.color }}>
       <div className={styles.header}>
-        <span className={styles.avatar}>{player.name.slice(0, 1).toUpperCase()}</span>
+        <span className={styles.avatar}><AvatarIcon avatar={player.avatar} size={21} /></span>
         <div>
           <h3>{player.name}</h3>
           <p>Casilla {player.position || "inicio"}</p>

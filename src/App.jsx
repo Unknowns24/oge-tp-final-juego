@@ -19,15 +19,16 @@ import Board from "./components/board/Board";
 import DiceRoller from "./components/dice/DiceRoller";
 import Confetti from "./components/feedback/Confetti";
 import ResultModal from "./components/feedback/ResultModal";
+import AvatarIcon from "./components/players/AvatarIcon";
 import PlayerPanel from "./components/players/PlayerPanel";
 import StockSparkline from "./components/players/StockSparkline";
 import QuestionModal from "./components/questions/QuestionModal";
+import VisualSelect from "./components/setup/VisualSelect";
 import { loadSavedGame, useGameReducer } from "./hooks/useGameReducer";
+import { PLAYER_AVATARS, PLAYER_COLORS } from "./utils/playerOptions";
 import styles from "./App.module.css";
 
 const iconMap = { UsersRound, GitBranch, Handshake, Network, Cpu };
-const playerColors = ["#38BDF8", "#F97316", "#22C55E", "#A78BFA"];
-const avatarNames = ["Acero", "Energia", "Obra", "Mercado"];
 
 function CategoryIcon({ name, size = 18 }) {
   const Icon = iconMap[name] || BadgeCheck;
@@ -38,9 +39,9 @@ function SetupScreen({ onStart, onContinue, hasSave }) {
   const [count, setCount] = useState(2);
   const [players, setPlayers] = useState(
     Array.from({ length: 4 }, (_, index) => ({
-      name: `Direccion ${index + 1}`,
-      color: playerColors[index],
-      avatar: avatarNames[index],
+      name: "",
+      color: PLAYER_COLORS[index].value,
+      avatar: PLAYER_AVATARS[index].value,
     })),
   );
 
@@ -78,24 +79,32 @@ function SetupScreen({ onStart, onContinue, hasSave }) {
                 <span>{index + 1}</span>
                 <label>
                   Nombre
-                  <input value={player.name} onChange={(event) => updatePlayer(index, { name: event.target.value })} />
+                  <input
+                    placeholder={`Nombre del jugador ${index + 1}`}
+                    value={player.name}
+                    onChange={(event) => updatePlayer(index, { name: event.target.value })}
+                  />
                 </label>
-                <label>
-                  Color
-                  <select value={player.color} onChange={(event) => updatePlayer(index, { color: event.target.value })}>
-                    {playerColors.map((color) => (
-                      <option key={color} value={color}>{color}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Avatar
-                  <select value={player.avatar} onChange={(event) => updatePlayer(index, { avatar: event.target.value })}>
-                    {avatarNames.map((avatar) => (
-                      <option key={avatar} value={avatar}>{avatar}</option>
-                    ))}
-                  </select>
-                </label>
+                <VisualSelect
+                  label="Color"
+                  value={player.color}
+                  options={PLAYER_COLORS}
+                  onChange={(color) => updatePlayer(index, { color })}
+                  renderOption={(option) => (
+                    <span className={styles.colorChoice}>
+                      <span className={styles.colorSwatch} style={{ "--swatch": option.value }} />
+                      <span className={styles.colorName}>{option.label}</span>
+                    </span>
+                  )}
+                />
+                <VisualSelect
+                  iconOnly
+                  label="Avatar"
+                  value={player.avatar}
+                  options={PLAYER_AVATARS}
+                  onChange={(avatar) => updatePlayer(index, { avatar })}
+                  renderOption={(option) => <AvatarIcon avatar={option.value} size={22} />}
+                />
               </article>
             ))}
           </div>
@@ -127,7 +136,7 @@ function OrderScreen({ state, dispatch }) {
         <p>{state.orderRolls.message}</p>
         {!state.orderRolls.complete && activePlayer && (
           <div className={styles.orderCurrent} style={{ "--player": activePlayer.color }}>
-            <span>{activePlayer.name.slice(0, 1).toUpperCase()}</span>
+            <span><AvatarIcon avatar={activePlayer.avatar} size={27} /></span>
             <div>
               <h2>{activePlayer.name}</h2>
               <p>Debe lanzar el dado.</p>
@@ -193,7 +202,7 @@ function GameScreen({ state, dispatch, categories }) {
       <section className={styles.gameLayout}>
         <aside className={styles.leftRail}>
           <div className={styles.currentCard} style={{ "--player": currentPlayer.color }}>
-            <span className={styles.avatarBig}>{currentPlayer.name.slice(0, 1).toUpperCase()}</span>
+            <span className={styles.avatarBig}><AvatarIcon avatar={currentPlayer.avatar} size={34} /></span>
             <h2>{currentPlayer.name}</h2>
             <p>Casilla actual: {currentPlayer.position || "inicio"}</p>
             <DiceRoller

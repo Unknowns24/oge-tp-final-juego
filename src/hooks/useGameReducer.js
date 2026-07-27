@@ -4,12 +4,13 @@ import decisions from "../data/decisions.json";
 import { addAchievement, getEligibleRivals, removeAchievement, transferAchievement } from "../utils/achievements";
 import { appendStockHistory } from "../utils/stock";
 import { buildBoard, detectWinner, getTile, moveCircular } from "../utils/gameRules";
+import { normalizeAvatar, PLAYER_AVATARS, PLAYER_COLORS } from "../utils/playerOptions";
 import { getCorrectOption, getDecisionForCategory } from "../utils/questions";
 
 export const STORAGE_KEY = "techint-carrera-empresarial-save-v1";
 
-const palette = ["#38BDF8", "#F97316", "#22C55E", "#A78BFA"];
-const avatars = ["helm", "tower", "bolt", "globe"];
+const palette = PLAYER_COLORS.map((option) => option.value);
+const avatars = PLAYER_AVATARS.map((option) => option.value);
 
 const baseState = {
   phase: "setup",
@@ -32,7 +33,7 @@ function createPlayers(setupPlayers) {
     id: `player-${index + 1}`,
     name: player.name.trim() || `Jugador ${index + 1}`,
     color: player.color || palette[index],
-    avatar: player.avatar || avatars[index],
+    avatar: normalizeAvatar(player.avatar || avatars[index]),
     position: 0,
     achievements: [],
     stockValue: 100,
