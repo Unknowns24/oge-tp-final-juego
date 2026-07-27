@@ -238,6 +238,7 @@ function GameScreen({ state, dispatch, categories }) {
                     ? `Dado utilizado: ${state.pendingRoll}`
                     : "Lanzar turno"
               }
+              excludedValues={Object.values(state.roundRolls || {})}
               value={state.pendingRoll || 1}
               onRoll={handleRoll}
             />

@@ -37,8 +37,11 @@ export function getPlayersAtPosition(players, position, exceptPlayerId = null) {
   );
 }
 
-export function rollDie() {
-  return Math.floor(Math.random() * 6) + 1;
+export function rollDie(excludedValues = []) {
+  const excluded = new Set(excludedValues);
+  const availableFaces = [1, 2, 3, 4, 5, 6].filter((face) => !excluded.has(face));
+  const faces = availableFaces.length > 0 ? availableFaces : [1, 2, 3, 4, 5, 6];
+  return faces[Math.floor(Math.random() * faces.length)];
 }
 
 export function findTiedGroups(entries) {

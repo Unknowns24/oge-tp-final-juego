@@ -1,12 +1,24 @@
 import { motion } from "framer-motion";
 import { Dices } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { rollDie } from "../../utils/gameRules";
 import styles from "./DiceRoller.module.css";
 
-export default function DiceRoller({ disabled = false, label = "Lanzar dado", onRoll, value }) {
+export default function DiceRoller({
+  disabled = false,
+  excludedValues = [],
+  label = "Lanzar dado",
+  onRoll,
+  value,
+}) {
   const [rolling, setRolling] = useState(false);
   const [face, setFace] = useState(value || 1);
+
+  useEffect(() => {
+    if (!rolling) {
+      setFace(value || 1);
+    }
+  }, [rolling, value]);
 
   function handleRoll() {
     if (disabled || rolling) return;
@@ -17,7 +29,7 @@ export default function DiceRoller({ disabled = false, label = "Lanzar dado", on
       ticks += 1;
       if (ticks >= 9) {
         window.clearInterval(timer);
-        const finalRoll = rollDie();
+        const finalRoll = rollDie(excludedValues);
         setFace(finalRoll);
         setRolling(false);
         onRoll(finalRoll);

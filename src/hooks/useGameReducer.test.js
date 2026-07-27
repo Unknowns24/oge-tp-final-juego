@@ -105,7 +105,11 @@ describe("cadena de preguntas del turno", () => {
   });
 
   it("cambia de jugador y libera el dado solamente despues de un error", () => {
-    const answered = answer(makePlayingState(8), 1);
+    const state = {
+      ...makePlayingState(8),
+      roundRolls: { "player-1": 4 },
+    };
+    const answered = answer(state, 1);
 
     expect(answered.lastResult.isCorrect).toBe(false);
     expect(answered.pendingRoll).toBe(4);
@@ -114,8 +118,30 @@ describe("cadena de preguntas del turno", () => {
 
     expect(nextTurn.turnIndex).toBe(1);
     expect(nextTurn.pendingRoll).toBeNull();
+    expect(nextTurn.roundRolls).toEqual({ "player-1": 4 });
     expect(nextTurn.currentQuestion).toBeNull();
     expect(nextTurn.lastResult).toBeNull();
+  });
+
+  it("registra las tiradas de cada jugador y las libera al comenzar otra ronda", () => {
+    let state = {
+      ...makePlayingState(8),
+      pendingRoll: null,
+      currentQuestion: null,
+      roundRolls: {},
+    };
+
+    state = gameReducer(state, { type: "BEGIN_MOVE", roll: 4 });
+    expect(state.roundRolls).toEqual({ "player-1": 4 });
+
+    state = gameReducer(state, { type: "NEXT_TURN" });
+    state = gameReducer(state, { type: "BEGIN_MOVE", roll: 2 });
+    expect(state.roundRolls).toEqual({ "player-1": 4, "player-2": 2 });
+
+    state = gameReducer(state, { type: "NEXT_TURN" });
+    expect(state.turnIndex).toBe(0);
+    expect(state.turnNumber).toBe(2);
+    expect(state.roundRolls).toEqual({});
   });
 
   it("hace circular el avance adicional desde la casilla 40 hasta la 2", () => {

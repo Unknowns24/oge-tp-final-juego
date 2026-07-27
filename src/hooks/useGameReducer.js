@@ -20,6 +20,7 @@ export const initialGameState = {
   board: buildBoard(categories),
   currentQuestion: null,
   pendingRoll: null,
+  roundRolls: {},
   isAnimatingMove: false,
   lastResult: null,
   winner: null,
@@ -51,6 +52,7 @@ function getNextTurnState(state, players) {
     turnIndex: nextTurnIndex,
     turnNumber: nextTurnIndex === 0 ? state.turnNumber + 1 : state.turnNumber,
     pendingRoll: null,
+    roundRolls: nextTurnIndex === 0 ? {} : state.roundRolls,
     currentQuestion: null,
     lastResult: null,
     pendingAchievement: null,
@@ -76,6 +78,7 @@ function normalizeLoadedState(savedState) {
   let normalized = {
     ...savedState,
     board,
+    roundRolls: savedState.roundRolls || {},
     isAnimatingMove: false,
     lastResult:
       savedState.lastResult?.isCorrect && savedState.lastResult.bonusMovePending == null
@@ -318,6 +321,10 @@ export function gameReducer(state, action) {
         ...state,
         players: movedPlayers,
         pendingRoll: action.roll,
+        roundRolls: {
+          ...state.roundRolls,
+          [player.id]: action.roll,
+        },
         currentQuestion: decision,
         lastResult: null,
         usedDecisionIdsByCategory: {
@@ -326,14 +333,20 @@ export function gameReducer(state, action) {
         },
       };
     }
-    case "BEGIN_MOVE":
+    case "BEGIN_MOVE": {
+      const player = state.players[state.turnIndex];
       return {
         ...state,
         pendingRoll: action.roll,
+        roundRolls: {
+          ...state.roundRolls,
+          [player.id]: action.roll,
+        },
         isAnimatingMove: true,
         currentQuestion: null,
         lastResult: null,
       };
+    }
     case "BEGIN_BONUS_MOVE":
       return {
         ...state,
