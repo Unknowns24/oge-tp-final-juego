@@ -1,0 +1,41 @@
+name: build-and-push
+on:
+    push:
+        branches: ["develop", "main"]
+        tags: ["v*"]
+
+env:
+    REGISTRY: ghcr.io
+    OWNER: ${{ github.repository_owner }}
+    FRONTEND_PROD: ghcr.io/${{ github.repository_owner }}/oge-tp-final-juego
+
+jobs:
+    docker:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@v4
+            - uses: docker/setup-buildx-action@v3
+            - uses: docker/login-action@v3
+              with:
+                  registry: ${{ env.REGISTRY }}
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Build & Push Game Frontend Docker Image
+              if: startsWith(github.ref,'refs/heads/main') || startsWith(github.ref,'refs/tags/v')
+              uses: docker/build-push-action@v6
+              with:
+                  context: ./
+                  push: true
+                  tags: |
+                      ${{ env.FRONTEND_PROD }}:${{ startsWith(github.ref,'refs/tags/v') && github.ref_name || 'latest' }}
+                      ${{ env.FRONTEND_PROD }}:${{ github.sha }}
+                      ${{ env.FRONTEND_PROD }}:latest
+
+            # Disparar deploy
+            - name: Trigger Dokploy deploy (prod)
+              if: startsWith(github.ref,'refs/heads/main') || startsWith(github.ref,'refs/tags/v')
+              run: curl -fsSL -X POST "${{ secrets.DOKPLOY_WEBHOOK_PROD }}"
